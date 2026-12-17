@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "pybind11>=2.13"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "safe-choir-sounds"
+name = "safe-choir"
 version = "0.3.0"
 description = "Local continuous acoustic masking for microphone streams and WAV files"
 readme = "README.md"

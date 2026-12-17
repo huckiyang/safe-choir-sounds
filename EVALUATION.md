@@ -1,4 +1,4 @@
-# Evaluation of Safe Choir Sounds 0.3.0
+# Evaluation of Safe Choir 0.3.0
 
 These tests measure a specific set of audio signals and classifiers. They cannot establish that an AI assistant will fail to infer an activity. The receiving app, screen, camera and other microphones are outside this test.
 

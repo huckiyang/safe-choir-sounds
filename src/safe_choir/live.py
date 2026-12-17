@@ -13,7 +13,7 @@ def _backend():
         import sounddevice as sd
     except (ImportError, OSError) as exc:
         raise RuntimeError(
-            "live audio requires safe-choir-sounds[live] and PortAudio"
+            "live audio requires safe-choir[live] and PortAudio"
         ) from exc
     return sd
 

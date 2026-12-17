@@ -1,4 +1,4 @@
-# Safe Choir Sounds
+# Safe Choir
 
 A local Python and C++17 library for masking incidental sounds in microphone audio. Generate continuous noise, process a file, or route a filtered signal to a virtual microphone. No model, network connection or API key is needed for audio processing.
 
@@ -6,7 +6,11 @@ For duplex voice assistants and other always-listening applications, filter the 
 
 **Balanced mode keeps speech audible and can still reveal private activity.** For sensitive intervals, switch to strict before the first event or mute the receiving app. Strict replaces everything, including speech, with low-level pink noise. No mode controls other microphones, screen sharing, camera input or an app that switches back to the physical mic.
 
-## Install from source
+## Install
+
+The PyPI distribution is `safe-choir`. After the first release is published, install it with `python -m pip install safe-choir` or `uv add safe-choir`. For microphone support, use `python -m pip install 'safe-choir[live]'` or `uv add 'safe-choir[live]'`. Import it as `safe_choir` in Python.
+
+### Install from source
 
 Use Python 3.10 or later. Building from source needs a C++17 compiler and Python development headers. On macOS, the Xcode command line tools provide the compiler. Install with uv in a new environment.
 
