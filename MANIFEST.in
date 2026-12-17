@@ -1,0 +1,7 @@
+include EVALUATION.md
+include native/*.h native/*.cpp
+include scripts/*.py
+include tests/*.py
+exclude *.html
+prune *_files
+global-exclude *.mp4 *.jpg *.wav *.pyc

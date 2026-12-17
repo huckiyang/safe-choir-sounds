@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=77", "pybind11>=2.13"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "safe-choir"
+version = "0.3.0"
+description = "Local continuous acoustic masking for microphone streams and WAV files"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["numpy>=1.24", "soundfile>=0.13"]
+
+[project.urls]
+Repository = "https://github.com/huckiyang/safe-choir-sounds"
+Issues = "https://github.com/huckiyang/safe-choir-sounds/issues"
+
+[project.optional-dependencies]
+live = ["sounddevice>=0.5.5,<0.6"]
+test = ["pytest>=8", "sounddevice>=0.5.5,<0.6"]
+speech-eval = ["espeakng-loader>=0.2.4", "jiwer>=3", "scipy", "torch", "transformers>=4.46"]
+
+[project.scripts]
+safe-choir = "safe_choir.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
