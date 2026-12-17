@@ -27,5 +27,8 @@ safe-choir = "safe_choir.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+safe_choir = ["demo.html.in"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]

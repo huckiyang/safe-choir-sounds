@@ -2,6 +2,27 @@
 
 These tests measure a specific set of audio signals and classifiers. They cannot establish that an AI assistant will fail to infer an activity. The receiving app, screen, camera and other microphones are outside this test.
 
+## Speech enhancement check
+
+In a local stress test of the 0.3.0 engine, four synthetic English commands were mixed with 49 short, real background excerpts. Each excerpt lasted 200 ms. A matcher knew the exact four candidate waveforms and their timing. It selected the one with the largest inner product with the received audio. Random guessing averages 12.25 correct.
+
+After processing by [NVIDIA RE-USE](https://huggingface.co/nvidia/NVIDIA-NemotronLabs-RE-USE), the matcher identified 31 excerpts with masking off, 30 with Balanced at strength 0.6 and 31 at strength 1.0. Whisper Tiny word error rates on the 36 spoken words were 11.1%, 30.6% and 33.3% respectively. The short test used a CPU implementation of the model's state-space layers. The small differences in retrieval do not establish resistance to enhancement. The evaluation did not directly test GPT-6.3 Astra.
+
+For sensitive material, select Strict before the activity starts. A first impulse passed through unchanged under automatic masking at 16, 44.1, 48 and 96 kHz in a separate synthetic test. File processing can use `--strict-window START:END` to replace exact intervals.
+
+### Second speech source
+
+We repeated the four-choice test with four three-second segments of [MiniMax Speech 2.8 public examples](https://www.minimax.io/news/minimax-speech-28). The background snippets were 20 dB below speech RMS. Each row used the same 60 intervals. Random guessing averages 15 correct. Lower counts indicate fewer successful matches.
+
+| Mode | Before enhancement | After RE-USE |
+| --- | ---: | ---: |
+| Off | 50/60 | 36/60 |
+| Balanced, 0.6 | 49/60 | 37/60 |
+| Event profiles, 0.6 | 49/60 | 37/60 |
+| Strict | 17/60 | 15/60 |
+
+Neither additive mix showed a consistent advantage here. Strict removed speech as well. For each mixture we verified that replacing the entire input with silence and using the same random seed produced identical Strict samples. The forced-choice matcher can still make correct guesses. This small experiment measures retrieval of known waveforms. The public demo includes only the counts and uses separate synthetic audio for listening.
+
 ## Event information
 
 Run `python scripts/event_eval.py --test-seed 9217 --transport` from the checkout with the package installed. Omitting `--transport` skips the FFmpeg check.
