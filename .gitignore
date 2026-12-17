@@ -1,3 +1,9 @@
+# Local reference material and generated audio
+/*.html
+/*_files/
+*.wav
+*.mp4
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -221,3 +227,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local exports
+*.zip
