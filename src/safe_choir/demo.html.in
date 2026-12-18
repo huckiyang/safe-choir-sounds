@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src data:">
+<title>Safe Choir · Listen to the mask</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0 auto;padding:32px 18px;font:16px/1.5 system-ui,sans-serif;background:#f4f7f6;color:#122f36;max-width:980px}
+header,.toolbar,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{font-weight:680;letter-spacing:-.03em;font-size:1.26rem}
+header span:first-child{display:flex;align-items:center;gap:10px}
+header small,footer{font-size:.87rem;font-weight:500;letter-spacing:0;color:#466069}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.2vw,3rem);line-height:1.12;letter-spacing:-.045em;margin:40px 0 12px}
+h2{font-size:1.3rem;letter-spacing:-.03em}p{color:#466069}
+section{padding:26px;border-radius:20px;margin-top:24px;background:#102d36;color:white}
+button,a,select{font:inherit;cursor:pointer;font-size:.95rem;font-weight:600}
+select{max-width:100%;padding:8px 12px;border-radius:10px;color:#14333b;background:white;border:0}
+a{color:#006d56;text-underline-offset:3px}
+#display{position:relative;margin:22px 0 15px}
+canvas{display:block;width:100%;height:145px}
+#cursor{position:absolute;top:0;bottom:0;width:2px;left:0;background:white;pointer-events:none}
+#cursor:before{content:"";position:absolute;background:white;top:-3px;left:-4px;width:10px;height:10px;border-radius:50%}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+button{color:#d3e6ee;border:1px solid transparent;border-radius:10px;padding:12px 4px;background:#ffffff0b}
+button:nth-child(2){color:#7ef0c8;background:#5ef0be12}
+button:nth-child(3){color:#d7beff;background:#b78aff16}
+button:hover,button[aria-current=true]{border-color:currentColor}
+button span{display:block;font:normal .82rem ui-monospace,monospace;margin-top:5px}
+audio{display:block;width:100%;margin-top:22px}
+aside{margin:24px 0 20px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article{border:1px solid #d5e0e0;border-radius:16px;padding:18px;background:white}
+article p{font-size:.94rem;margin-top:7px}
+details{margin:0 0 20px;font-size:.95rem}
+summary{cursor:pointer;color:#006d56;font-weight:650}
+details p{margin:10px 0;max-width:85ch}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+th,td{text-align:right;border-bottom:1px solid #d5e0e0;padding:8px 3px}
+th:first-child{text-align:left}
+footer{padding-top:16px;border-top:1px solid #d5e0e0}
+@media(max-width:640px){body{padding:18px 12px}section{padding:15px}aside{grid-template-columns:1fr;gap:9px}article{padding:14px}h1{margin-top:25px}button{font-size:.86rem}canvas{height:110px}}
+</style></head>
+<body>
+<header><span><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#102c33"/><path stroke="#74f2c6" stroke-width="3" stroke-linecap="round" d="M8 16v5m5-10v14m5-18v22m5-16v10m5-8v6"/></svg>Safe Choir</span><small>Offline demo · @VERSION@</small></header>
+<main>
+<h1>Hear the same sounds three ways</h1>
+<p>Listen for synthetic taps, pen strokes and impacts. The sequence repeats every three seconds. Start at low volume and choose a section to jump to it.</p>
+<section aria-label="Listening comparison">
+<div class="toolbar"><label for="profile">Balanced noise profile</label><select id="profile"><option value="balanced">Default mix</option><option value="events">Event sounds only</option></select></div>
+<div id="display"><canvas width="1500" height="260" aria-hidden="true"></canvas><div id="cursor"></div></div>
+<div class="grid">
+<button>Original<span>0–3 s</span></button>
+<button>Balanced<span>3–6 s</span></button>
+<button>Strict<span>6–9 s</span></button>
+</div>
+<audio controls preload="auto" aria-label="Play all nine seconds"></audio>
+</section>
+<aside>
+<article><h2>Original</h2><p>The first pass plays the source unchanged. Use it as your reference.</p></article>
+<article><h2>Balanced</h2><p>Noise is added at strength 0.6. Listen for events you can still pick out. Speech and background details can remain recognizable.</p></article>
+<article><h2>Strict</h2><p>Comfort noise replaces the entire signal, including speech. Switch before a sensitive action starts.</p></article>
+</aside>
+<details>
+<summary>Can speech enhancement reveal background sounds?</summary>
+<p>Yes. In a separate Safe Choir 0.3.0 test, we mixed 60 background clips into four public MiniMax Speech 2.8 excerpts. A matcher knew the four possible clips for each interval and their exact timing. It chose one before and after NVIDIA RE-USE speech enhancement. Guessing would average 15 correct out of 60.</p>
+<table aria-label="Correct background matches out of 60">
+<thead><tr><th>Mode</th><th>Before</th><th>After</th></tr></thead>
+<tbody>
+<tr><th scope="row">Original</th><td>50</td><td>36</td></tr>
+<tr><th scope="row">Balanced</th><td>49</td><td>37</td></tr>
+<tr><th scope="row">Event sounds only</th><td>49</td><td>37</td></tr>
+<tr><th scope="row">Strict</th><td>17</td><td>15</td></tr>
+</tbody></table>
+<p>Both additive mixes left many clips identifiable. Strict removed speech too. Feeding it silence with the same random seed produced identical output. The matcher could still get answers right by chance. These results cover a small local test and cannot predict what a particular assistant will recognize.</p>
+</details>
+</main>
+<footer><span>Generated locally · No microphone or network needed</span><a id="download">Download comparison WAV</a></footer>
+<script type="application/json" id="tracks">@TRACKS@</script>
+<script>
+const data=JSON.parse(document.getElementById("tracks").textContent);
+const player=document.querySelector("audio"), profile=document.querySelector("select");
+const buttons=Array.from(document.querySelectorAll("button"));
+const cursor=document.getElementById("cursor"), download=document.getElementById("download");
+const ctx=document.querySelector("canvas").getContext("2d");
+const peak=Math.max(...Object.values(data).flatMap(d=>d.peaks));
+function update(){
+  const time=player.currentTime;
+  cursor.style.left=(time/9*100)+"%";
+  buttons.forEach((b,i)=>b.setAttribute("aria-current",String(Math.min(2,Math.floor(time/3))===i)));
+}
+function loadTrack(){
+  const track=data[profile.value];
+  player.pause();
+  player.src="data:audio/wav;base64,"+track.wav;
+  download.href=player.src;
+  download.download="safe-choir-"+profile.value+".wav";
+  ctx.clearRect(0,0,1500,260);
+  track.peaks.forEach((value,i)=>{
+    const height=240*Math.sqrt(value/peak);
+    ctx.fillStyle=["#d3e6ee","#7ef0c8","#d7beff"][Math.floor(i/100)];
+    ctx.fillRect(i*5,130-height/2,3.5,Math.max(1,height));
+  });
+  update();
+}
+function playSection(i){
+  player.currentTime=i*3;
+  player.play().catch(()=>player.focus());
+  update();
+}
+buttons.forEach((b,i)=>b.onclick=()=>playSection(i));
+player.volume=.45;
+player.ontimeupdate=player.onseeked=update;
+profile.onchange=()=>{loadTrack();playSection(1)};
+loadTrack();
+</script>
+</body></html>

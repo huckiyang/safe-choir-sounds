@@ -27,13 +27,34 @@ With pip in an activated environment, run `python -m pip install '.[live]'`. For
 
 ## Try it without a microphone
 
+Run `safe-choir demo` and open `safe-choir-demo.html` in your browser. The nine-second comparison repeats synthetic taps, pen strokes and impacts through Off, Balanced and Strict. Switch between the default mix and the four event sounds. The HTML works offline and contains only generated audio. Pass a new filename to create another copy.
+
 ```sh
 safe-choir generate writing.wav --profile writing --seconds 10
+safe-choir generate events.wav --profile events --seconds 10
 safe-choir protect input.wav masked.wav --profile typing,writing --strength 0.6
 safe-choir protect input.wav redacted.wav --mode strict
 ```
 
 Outputs are new mono 24-bit PCM WAV files. The file filter reads in blocks and preserves the source sample rate and frame count. Use FFmpeg for videos, for example `ffmpeg -n -i input.mp4 -vn -ar 48000 input.wav`. The extracted WAV contains the original audio. Only share a processed track, and consider what the video itself reveals.
+
+## Replace sensitive parts of a file
+
+Use the times from your source recording, in seconds. In this example, Strict replaces the sound from 2.5 to 4 seconds and again from 6 to 8.5 seconds. The rest passes through as mono audio. Leave out `--mode off` to apply Balanced elsewhere.
+
+```sh
+safe-choir protect input.wav private.wav --mode off --strict-window 2.5:4 --strict-window 6:8.5
+```
+
+```python
+from safe_choir.files import protect
+
+protect("input.wav", "private.wav", mode="off", strict_windows=[(2.5, 4), (6, 8.5)])
+```
+
+The CLI and Python examples are alternatives. Choose a new output file each time. The filter rounds starts down and ends up to sample boundaries, merges overlapping windows and rejects times beyond the recording. The end sample is excluded. Select a margin around sensitive sounds to cover their start and any echoes.
+
+`--profile events` is shorthand for `typing,writing,impact,click`. It changes the additive mask in Balanced. It cannot guarantee that an activity stays private after speech enhancement. Strict always replaces the complete signal inside the specified windows.
 
 ## Python API
 

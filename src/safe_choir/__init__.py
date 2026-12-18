@@ -9,11 +9,12 @@ import numpy as np
 
 from . import _native
 
-__all__ = ["NoiseGenerator", "PrivacyFilter"]
+__all__ = ["NoiseGenerator", "PrivacyFilter", "EVENT_PROFILES"]
 
 MODES = ("off", "balanced", "strict")
 PROFILES = ("white", "pink", "band", "adaptive", "typing", "writing", "impact", "click")
-DEFAULT_PROFILES = ("adaptive", "typing", "writing", "impact", "click")
+EVENT_PROFILES = ("typing", "writing", "impact", "click")
+DEFAULT_PROFILES = ("adaptive", *EVENT_PROFILES)
 
 
 def _mode(mode):
@@ -32,6 +33,9 @@ def _engine(sample_rate, profiles, strength, mode, seed, automatic=False):
         profiles = profiles.split(",")
     bits = 0
     for name in profiles:
+        if name == "events":
+            bits |= sum(1 << PROFILES.index(p) for p in EVENT_PROFILES)
+            continue
         if name not in PROFILES:
             raise ValueError(f"unknown profile {name!r}, choose from {PROFILES}")
         bits |= 1 << PROFILES.index(name)
